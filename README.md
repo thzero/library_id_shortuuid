@@ -45,8 +45,9 @@ generator contract `library_common` delegates to.
 | `translateToId(short)` | short form → uuid |
 | `setAlphabet`, `setLengthLong`, `setLengthShort` | **No-ops.** Present for contract compatibility; uuid length and alphabet are fixed |
 
-`translateToShortId` **throws** on anything that is not a uuid — it is a
-conversion, not a passthrough. That is the opposite of
+`translateToShortId` **throws** on anything that is not a uuid, and `translateToId`
+**throws** on anything that is not a valid short uuid. Both are
+conversions, not passthroughs. That is the opposite of
 [library_id_nanoid](https://github.com/thzero/library_id_nanoid) and
 [library_id_uuid](https://github.com/thzero/library_id_uuid), where both
 directions are identity and accept anything.

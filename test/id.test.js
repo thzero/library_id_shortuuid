@@ -65,7 +65,13 @@ describe('short-uuid specifics', () => {
 	});
 
 	it('rejects a value that is not a uuid', () => {
-		assert.throws(() => IdGenerator.translateToShortId('not-a-uuid'));
+		for (const id of [ 'not-a-uuid', '', null, undefined, 42 ])
+			assert.throws(() => IdGenerator.translateToShortId(id), String(id));
+	});
+
+	it('rejects a value that is not a short uuid', () => {
+		for (const id of [ 'abc', '', '!!!!', 'x'.repeat(40), 'x'.repeat(22), null, 42 ])
+			assert.throws(() => IdGenerator.translateToId(id), String(id));
 	});
 });
 
